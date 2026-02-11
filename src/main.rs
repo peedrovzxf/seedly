@@ -1,3 +1,9 @@
+mod ansi;
+
 fn main() {
-    println!("Hello, world");
+    println!(
+        "{}{} - a simple CLI for bootstrapping projects from templates",
+        ansi::ANSI::gradient("seedly", (0, 0, 0), (0, 255, 0)),
+        ansi::ANSI::reset()
+    );
 }
