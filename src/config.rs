@@ -45,4 +45,13 @@ impl Config {
             cfg
         }
     }
+
+    pub fn save(&self) {
+        let path: PathBuf = Self::config_path();
+    
+        let toml_str: String =
+            toml::to_string_pretty(self).expect("seedly.toml could not be serialized");
+    
+        fs::write(&path, toml_str).expect("seedly.toml could not be written");
+    }    
 }

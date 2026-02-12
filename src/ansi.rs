@@ -26,8 +26,4 @@ impl ANSI {
 
         result
     }
-
-    pub fn reset() -> &'static str {
-        "\x1b[0m"
-    }
 }
